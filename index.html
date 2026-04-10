@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDA Cosméticos — Itallian Hairtech</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #12121f;
+    --brand2: #c8102e;
+    --gold: #b8963e;
+    --gold-light: #e8c97a;
+    --cream: #f9f6f0;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 16px;
+    letter-spacing: 0.6px;
+    animation: fadeDown 0.5s ease;
+  }
+  .topbar b { color: var(--gold-light); }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    animation: fadeDown 0.5s ease 0.1s both;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--brand);
+    letter-spacing: 2px;
+  }
+  .logo-sub {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .search-wrap {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    border: 1.5px solid var(--brand);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .search-wrap:focus-within { box-shadow: 0 0 0 3px rgba(184,150,62,0.2); }
+  .search-wrap input {
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    font-size: 13px;
+    flex: 1;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .search-wrap button {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .search-wrap button:hover { background: var(--brand2); }
+  .header-right { display: flex; gap: 14px; align-items: center; }
+  .icon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+    text-decoration: none;
+  }
+  .icon-btn:hover { color: var(--brand); }
+  .icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .cart-badge {
+    background: var(--brand2);
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2px;
+    font-weight: 500;
+    vertical-align: middle;
+  }
+  .btn-cart {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .btn-cart:hover { background: var(--brand2); }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--brand);
+    display: flex;
+    padding: 0 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 14px 18px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav a:hover, .nav a.active {
+    color: #fff;
+    border-bottom-color: var(--gold-light);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--brand);
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(184,150,62,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(200,16,46,0.1) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(184,150,62,0.15);
+    border: 1px solid rgba(184,150,62,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-light);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brand2);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 13px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a00d24; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    padding: 13px 28px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .hero-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    min-width: 200px;
+  }
+  .hero-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-badge .unit { font-size: 28px; }
+  .hero-badge p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.5; }
+
+  /* ── TRUST BAR ── */
+  .trust {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .trust-item strong { color: var(--text); font-weight: 500; }
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 56px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-full { padding: 56px 40px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--brand);
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 40px; height: 2px;
+    background: var(--gold);
+  }
+  .see-all {
+    font-size: 13px;
+    color: var(--brand2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── CATEGORIES ── */
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 14px;
+  }
+  .cat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .cat-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .cat-icon { font-size: 30px; margin-bottom: 10px; }
+  .cat-name { font-size: 12px; font-weight: 500; color: var(--text); }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+  .product-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-emoji { font-size: 56px; }
+  .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+  .badge-off { background: var(--brand2); color: #fff; }
+  .badge-new { background: #2d6a4f; color: #fff; }
+  .product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+  .product-brand {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+  .price-old {
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+  .price-now {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--brand);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-parcel { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .price-parcel b { color: #2d6a4f; font-weight: 500; }
+  .btn-add {
+    width: 100%;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-add:hover { background: var(--brand2); }
+
+  /* ── PROMO BANNER ── */
+  .promo {
+    background: var(--brand);
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 48px 40px;
+  }
+  .promo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 100% 50%, rgba(184,150,62,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .promo-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .promo h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .promo p { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .promo-code-box {
+    background: rgba(184,150,62,0.12);
+    border: 2px dashed var(--gold);
+    border-radius: 10px;
+    padding: 16px 28px;
+    text-align: center;
+  }
+  .promo-code-box small { font-size: 11px; color: rgba(255,255,255,0.5); display: block; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; }
+  .promo-code-box strong { font-size: 28px; color: var(--gold-light); letter-spacing: 3px; font-family: 'Cormorant Garamond', serif; }
+  .promo-code-box .copy-hint { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+  /* ── PAYMENT ── */
+  .payment {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+  }
+  .payment-inner { max-width: 1200px; margin: 0 auto; }
+  .payment-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .pay-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pay-pill {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .pay-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--brand);
+    color: #fff;
+    padding: 56px 40px 28px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .logo-main { font-size: 28px; }
+  .footer-brand p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .ssl-seal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 5px;
+    padding: 5px 12px;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--brand);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.6s ease both; }
+  .fade-in-1 { animation-delay: 0.1s; }
+  .fade-in-2 { animation-delay: 0.2s; }
+  .fade-in-3 { animation-delay: 0.3s; }
+  .fade-in-4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .header { padding: 14px 16px; gap: 12px; }
+    .hero-grid { grid-template-columns: 1fr; padding: 40px 16px; }
+    .hero-badge { display: none; }
+    .hero h1 { font-size: 38px; }
+    .section, .section-full { padding: 40px 16px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .trust { gap: 20px; padding: 16px; }
+    .promo { padding: 36px 16px; }
+    .search-wrap { max-width: 200px; }
+    .nav { padding: 0 16px; }
+    .payment { padding: 20px 16px; }
+    .footer { padding: 40px 16px 20px; }
+  }
+  @media (max-width: 480px) {
+    .logo-main { font-size: 24px; }
+    .search-wrap { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🚚 Frete grátis acima de <b>R$ 299</b> &nbsp;·&nbsp; Entregamos para todo o Brasil &nbsp;·&nbsp; Até <b>12x sem juros</b>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="#" class="logo">
+    <span class="logo-main">MDA</span>
+    <span class="logo-sub">Cosméticos</span>
+  </a>
+  <div class="search-wrap">
+    <input type="text" placeholder="Buscar produtos Itallian Hairtech..." id="searchInput" />
+    <button onclick="buscar()">Buscar</button>
+  </div>
+  <div class="header-right">
+    <a href="#" class="icon-btn">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Entrar
+    </a>
+    <a href="#" class="icon-btn">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
+      Favoritos
+    </a>
+    <button class="btn-cart" onclick="abrirCarrinho()">
+      🛒 Carrinho <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="active">Início</a>
+  <a href="#categorias">Coloração</a>
+  <a href="#categorias">Tratamento</a>
+  <a href="#categorias">Finalizadores</a>
+  <a href="#categorias">Shampoo & Condicionador</a>
+  <a href="#categorias">Progressiva</a>
+  <a href="#categorias">Kits</a>
+  <a href="#promocao">Promoções</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text fade-in fade-in-1">
+      <div class="hero-tag">Distribuidor Oficial Itallian Hairtech</div>
+      <h1>Profissionais merecem <em>o melhor</em></h1>
+      <p>A linha completa Itallian Hairtech para salões de beleza. Produtos profissionais com entrega para todo o Brasil e os melhores preços do mercado.</p>
+      <div class="hero-btns">
+        <a href="#mais-vendidos" class="btn-primary">Ver produtos</a>
+        <a href="#categorias" class="btn-outline">Explorar linha</a>
+      </div>
+    </div>
+    <div class="hero-badge fade-in fade-in-3">
+      <div class="num">40<span class="unit">%</span></div>
+      <p>de desconto<br>em kits selecionados</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust fade-in fade-in-2">
+  <div class="trust-item"><div class="trust-icon">🔒</div><div><strong>Compra segura</strong><br>100% protegida</div></div>
+  <div class="trust-item"><div class="trust-icon">🚚</div><div><strong>Entrega rápida</strong><br>Para todo o Brasil</div></div>
+  <div class="trust-item"><div class="trust-icon">↩️</div><div><strong>Troca fácil</strong><br>30 dias garantidos</div></div>
+  <div class="trust-item"><div class="trust-icon">🏆</div><div><strong>Original</strong><br>Distribuidor oficial</div></div>
+  <div class="trust-item"><div class="trust-icon">💬</div><div><strong>Especialistas</strong><br>Atendimento humano</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<div id="categorias" style="background: var(--cream);">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Categorias</h2>
+    </div>
+    <div class="cats-grid fade-in">
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">🎨</div><div class="cat-name">Coloração</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">✨</div><div class="cat-name">Tratamentos</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">🫧</div><div class="cat-name">Shampoos</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">🌿</div><div class="cat-name">Condicionadores</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">💎</div><div class="cat-name">Finalizadores</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">🔥</div><div class="cat-name">Progressiva</div></a>
+      <a href="#mais-vendidos" class="cat-card"><div class="cat-icon">📦</div><div class="cat-name">Kits</div></a>
+      <a href="#lancamentos" class="cat-card"><div class="cat-icon">🌟</div><div class="cat-name">Lançamentos</div></a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIS VENDIDOS -->
+<div id="mais-vendidos" style="background: var(--surface);">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Mais Vendidos</h2>
+      <button class="see-all" onclick="alert('Em breve: catálogo completo!')">Ver todos →</button>
+    </div>
+    <div class="products-grid" id="gridVendidos"></div>
+  </div>
+</div>
+
+<!-- PROMO -->
+<div class="promo" id="promocao">
+  <div class="promo-inner">
+    <div>
+      <h3>Desconto especial<br>para salões</h3>
+      <p>Compras acima de R$ 500 têm desconto extra + frete grátis garantido</p>
+    </div>
+    <div class="promo-code-box">
+      <small>Use o cupom</small>
+      <strong>SALAO10</strong>
+      <div class="copy-hint">clique para copiar</div>
+    </div>
+    <a href="#mais-vendidos" class="btn-primary">Aproveitar agora</a>
+  </div>
+</div>
+
+<!-- LANÇAMENTOS -->
+<div id="lancamentos" style="background: var(--cream);">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Lançamentos Itallian</h2>
+      <button class="see-all" onclick="alert('Em breve: catálogo completo!')">Ver todos →</button>
+    </div>
+    <div class="products-grid" id="gridLancamentos"></div>
+  </div>
+</div>
+
+<!-- PAGAMENTOS -->
+<div class="payment">
+  <div class="payment-inner">
+    <div class="payment-title">Formas de pagamento aceitas</div>
+    <div class="pay-icons">
+      <div class="pay-pill"><div class="pay-dot" style="background:#00c853"></div>Pix (5% desc.)</div>
+      <div class="pay-pill"><div class="pay-dot" style="background:#1565c0"></div>Cartão de Crédito</div>
+      <div class="pay-pill"><div class="pay-dot" style="background:#c8102e"></div>Boleto Bancário</div>
+      <div class="pay-pill"><div class="pay-dot" style="background:#6a1b9a"></div>Débito</div>
+      <div class="pay-pill">Visa · Mastercard · Elo · Amex · Hipercard</div>
+      <div class="pay-pill">✅ Até 12x sem juros</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-main" style="color:#fff;font-family:'Cormorant Garamond',serif;">MDA</div>
+        <div style="font-size:9px;color:var(--gold);letter-spacing:4px;margin-top:2px;">COSMÉTICOS</div>
+        <p>Distribuidor oficial Itallian Hairtech. Produtos profissionais para salões de beleza e consumidores em todo o Brasil.</p>
+        <div class="socials" style="margin-top:18px;">
+          <button class="social-btn">ig</button>
+          <button class="social-btn">fb</button>
+          <button class="social-btn">yt</button>
+          <button class="social-btn">wa</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#">Central de ajuda</a></li>
+          <li><a href="#">Rastrear pedido</a></li>
+          <li><a href="#">Troca e devolução</a></li>
+          <li><a href="#">Fale conosco</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Itallian Hairtech</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#">📧 contato@mdacosmeticos.com.br</a></li>
+          <li><a href="#">📱 (45) 99999-0000</a></li>
+          <li><a href="#">⏰ Seg–Sex: 8h às 18h</a></li>
+          <li><a href="#">📍 Cascavel, Paraná</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MDA Cosméticos · CNPJ 00.000.000/0001-00 · Todos os direitos reservados</p>
+      <div class="ssl-seal">🔒 Site protegido por SSL</div>
+      <p>Desenvolvido para profissionais de beleza</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const produtos = [
+    {nome:"Trivitt Máscara Hidratação Intensiva 500g",preco:89.90,antigo:119.90,parcel:"12x R$ 7,50",off:25,emoji:"🧴",bg:"#e3f2fd"},
+    {nome:"Luminus Color Creme Colorante",preco:34.90,antigo:44.90,parcel:"6x R$ 5,82",off:22,emoji:"🎨",bg:"#fce4ec"},
+    {nome:"Color Blocking Tônico 300ml",preco:52.90,antigo:69.90,parcel:"6x R$ 8,82",off:24,emoji:"💧",bg:"#e8f5e9"},
+    {nome:"Cápsula de Tratamento Trivitt",preco:28.90,antigo:38.90,parcel:"4x R$ 7,23",off:26,emoji:"💊",bg:"#fff3e0"},
+    {nome:"Progressiva Plástica dos Fios 2x1L",preco:189.90,antigo:249.90,parcel:"12x R$ 15,83",off:24,emoji:"🔥",bg:"#ede7f6"},
+    {nome:"Shampoo Trivitt Hidratação 280ml",preco:45.90,antigo:59.90,parcel:"6x R$ 7,65",off:23,emoji:"🫧",bg:"#e1f5fe"},
+  ];
+  const lancamentos = [
+    {nome:"Kit Blond Trivitt Matização Completo",preco:159.90,antigo:null,parcel:"12x R$ 13,33",emoji:"✨",bg:"#f3e5f5",novo:true},
+    {nome:"Condicionador Luminus Premium 1L",preco:67.90,antigo:null,parcel:"6x R$ 11,32",emoji:"🌿",bg:"#e8f5e9",novo:true},
+    {nome:"Óleo Reparador Trivitt 30ml",preco:79.90,antigo:null,parcel:"6x R$ 13,32",emoji:"💎",bg:"#fff8e1",novo:true},
+    {nome:"Máscara Luminus Reconstrução 500g",preco:94.90,antigo:null,parcel:"12x R$ 7,91",emoji:"🌟",bg:"#fce4ec",novo:true},
+  ];
+
+  let cart = 0;
+
+  function fmtPreco(v) {
+    return 'R$ ' + v.toFixed(2).replace('.', ',');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function addCart(nome) {
+    cart++;
+    document.getElementById('cartCount').textContent = cart;
+    showToast('✓ ' + nome.substring(0, 30) + '... adicionado!');
+  }
+
+  function abrirCarrinho() {
+    showToast('🛒 ' + cart + ' item(s) no carrinho');
+  }
+
+  function buscar() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) showToast('🔍 Buscando por: "' + q + '"');
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') buscar();
+  });
+
+  function criarCard(p, gridId) {
+    const card = document.createElement('div');
+    card.className = 'product-card fade-in';
+    card.innerHTML = `
+      <div class="product-img" style="background:${p.bg}">
+        <div class="product-emoji">${p.emoji}</div>
+        ${p.off ? `<span class="badge badge-off">-${p.off}%</span>` : ''}
+        ${p.novo ? `<span class="badge badge-new">Novo</span>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Itallian Hairtech</div>
+        <div class="product-name">${p.nome}</div>
+        ${p.antigo ? `<div class="price-old">${fmtPreco(p.antigo)}</div>` : ''}
+        <div class="price-now">${fmtPreco(p.preco)}</div>
+        <div class="price-parcel">ou <b>${p.parcel}</b> sem juros</div>
+        <button class="btn-add" onclick="addCart('${p.nome}')">Adicionar ao carrinho</button>
+      </div>`;
+    document.getElementById(gridId).appendChild(card);
+  }
+
+  produtos.forEach(p => criarCard(p, 'gridVendidos'));
+  lancamentos.forEach(p => criarCard(p, 'gridLancamentos'));
+
+  // Copiar cupom
+  document.querySelector('.promo-code-box').addEventListener('click', function() {
+    navigator.clipboard.writeText('SALAO10').then(() => showToast('✅ Cupom SALAO10 copiado!'));
+  });
+  document.querySelector('.promo-code-box').style.cursor = 'pointer';
+</script>
+</body>
+</html>
